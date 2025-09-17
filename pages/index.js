@@ -24,6 +24,28 @@ const DUMMY_MEETUPS = [
 
 ]
 
-export default function HomePage(){
-  return <MeetupList meetups={DUMMY_MEETUPS} />
+export default function HomePage(props){
+  return <MeetupList meetups={props.meetups} />
 }
+
+export function getServerSideProps(context){
+  const req = context.req;
+  const res = context.res;
+
+  return {
+    props: {
+      meetups: DUMMY_MEETUPS
+    }
+  }
+}
+
+// export function getStaticProps(){
+//   // fetch data ifany
+//     console.log('tan tna tna tan tan tan tna tan')
+
+//   return {
+//     props: {
+//       meetups: DUMMY_MEETUPS
+//     }
+//   }
+// }
